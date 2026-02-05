@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap'); /*importa la fuente desde google fonts*/
+
+/*selector universal*/
+*{ 
+    margin: 0;
+    padding: 0; /*elimina los margenes y los paddings por defecto de los navegadores*/
+    box-sizing: border-box; /* ancho y alto en el padding*/
+    font-family: "Montserrat", sans-serif;/*aplicamos fuente al doc*/
+}
+
+/*colores*/
+/*elemento raiz, variables */
+:root{
+    --color-primary: #636B2F;
+    --color-secondary: #859864;
+    --color-background: #A4B17B;
+    --color-background-form: #ffff;
+    --color-text-primary: #333333;
+    --color-text-secondary: #666666;
+    --color-border: #CCCCCC;
+    --color-button-text: #FFFFFF;
+    --color-icon-google: #636B2F;
+    --color-icon-facebook: #636B2F;
+    --color-icon-apple: #636B2F;
+    --color-title: #ffff;
+}
+
+/*body*/
+body{
+    display: flex;
+    justify-content: center; /*centra horizontalmente*/
+    align-items: center; /*centra verticalmente*/
+    width: 100%;
+    height: 100vh;
+    background-color: var(--color-background);
+}
+
+/*container principal*/
+.container{
+    display: grid;
+    grid-template-columns: 4.2fr 5fr 0.8fr; /*define las columnas de la grilla*/
+    align-items: center;
+    width: 57.25rem;
+    height: 31rem;
+}
+
+/*contenedor de formularios*/
+.forms-container{
+    border-radius: 1.5rem;
+    height: 100%;
+    background-color: var(--color-background-form);
+    overflow: hidden;/*ocultamos contenido sobresaliente*/
+}
+
+/*animacion de transicion*/
+.forms{
+    transition: transform 0.5s ease;
+}
+
+/*se remplaza el inicio de sesion para mostrar el registro*/
+.forms.active{
+    transform: translateY(-50%);
+}
+
+form{
+    border-radius: 2rem;
+    padding: 1.8rem;
+    max-height: 28rem;
+    overflow: scroll;
+}
+/*PENDIENTE ARREGLAR EL SCROLLER */
+form::-webkit-scrollbar{
+    width: 6px;
+}
+
+form::-webkit-scrollbar-track{
+    background: transparent;
+}
+
+form::-webkit-scrollbar-thumb{
+    background-color: var(--color-text-primary);
+    border-radius: 10px;
+
+}
+
+form p{
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.8rem;
+}
+
+form p a{
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.password-container{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-container i{
+    position: absolute;
+    right: 15px;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+}
+
+.password-container input {
+    width: 100%;
+    padding: 0.7rem;
+    padding-right: 45px; /*espacio para el icono*/
+    font-size: 16px;
+    border: 2px solid var(--color-border);
+    border-radius: 0.4rem;
+    outline: none;
+}
+
+/*Input-container*/
+.input-container{
+    display: flex; /*flexbox*/
+    flex-direction: column;
+    gap: 0.5rem; /*espacio entre los elementos*/
+    margin-bottom: 1.2rem;
+}
+
+.input-container input,
+.input-container select{
+    padding: 0.7rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.4rem; /*bordes redondeados*/
+    outline: none;/*elimina el borde azul al seleccionar el input*/
+    font-size: 0.9rem;
+}
+
+.input-container label,/*estilos de las etiquetas de los inputs*/
+.input-container a{
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.input-container a{
+    color: var(--color-primary);
+    text-decoration: none; /*elimina el subrayado del enlace*/
+}
+
+.input-container .forget{
+    display: flex;
+    justify-content: space-between;/*separacion entre los elementos*/
+}
+
+/*contenedor de fecha de nacimiento*/
+.birth-container{
+    display: flex;
+    gap: 0.5rem;
+}
+
+.birth-container select{
+    flex: 1;
+    padding: 0.7rem;
+    border: 2px solid var(--color-border);
+    border-radius: 0.4rem;
+    outline: none;
+    font-size: 0.85rem;
+}
+
+.remember-me{
+    display: flex;
+    align-items: center; /*alineacion vertical*/
+    gap: 0.3rem;
+    margin-bottom: 1.7rem;
+}
+
+.remember-me label{
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+}
+
+/*boton de inicio de sesion*/
+form button{
+    width: 100%;
+    padding: 0.9rem 0;
+    background-color: var(--color-secondary);
+    color: var(--color-button-text);
+    font-weight: 500;
+    border: none;
+    border-radius: 0.4rem;
+    cursor: pointer;
+    margin-bottom: 0.3rem;
+    transition: background-color 0.3s ease;
+}
+
+form button:hover{
+    background-color: var(--color-primary);
+}
+
+form .btn-register{
+    margin-top: 1.5rem;/*margen */
+}
+
+/*estilos cloudflare*/
+.cf-turnstile{
+    margin: 20px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.line-width-text{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+    margin: 1rem 0;
+    margin-bottom: 1.3rem;
+}
+
+/*lineas a los lados del texto*/ 
+/*pseudo elementos antes y despues del texto*/
+.line-width-text::before,   
+.line-width-text::after{
+    content: ""; /*contenido vacio*/
+    flex: 1; /*ocupa todo el espacio del contenedor*/
+    border-bottom: 1px solid var(--color-border);/*linea inferior*/
+    margin: 0 0.6rem;
+}
+
+/*other login*/
+.Other-login{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 1rem;
+    gap: 1rem;/*espacio entre los elementos*/
+}
+
+.Other-login a{
+    border: 2px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.6rem 1.2rem;
+    gap: 0.5rem;
+    text-decoration: none;/*quitar el subrayado*/
+    border-radius: 0.4rem;
+    transition: all 0.3s ease;
+}
+
+.Other-login a:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/*imagenes de otros inicios de sesion*/
+.Other-login img{
+    width: 1.2rem;
+    height: 1.2rem;
+}
+
+.Other-login .google{
+    border-color: var(--color-icon-google);
+    color: var(--color-icon-google);
+    cursor: pointer;
+}
+
+.Other-login .facebook{
+    border-color: var(--color-icon-facebook);
+    color: var(--color-icon-facebook);
+    cursor: pointer;
+}
+
+.Other-login .apple{
+    border-color: var(--color-icon-apple);
+    color: var(--color-icon-apple);
+    cursor: pointer;
+    padding: 0.6rem;
+}
+
+/*estilos del banner*/
+.banner{
+    height: 115%;
+    padding: 5rem 2rem 0 2rem;
+    overflow: hidden;
+    background-color: var(--color-primary);
+    border-radius: 1.5rem;
+    position: relative;
+}
+
+.banner h1{
+    color: var(--color-title);
+    font-size: 3rem;
+    line-height: 0.9;   
+}
+
+.banner h1 span{
+    display: block;/*para saltar linea*/
+    font-weight: 500;
+}
+
+.banner p{
+    color: var(--color-background-form);
+    font-size: 0.8rem;
+    margin-top: 1rem;
+}
+/*Encontrar otra imagen*/
+.banner img{
+    position: absolute;
+    bottom: 2.1rem;
+    right: 3.5rem;
+    width: 75%;
+}
+
+.shape{
+    background-color: #FFFFFF;
+    border-radius: 50%;
+    opacity: 0.15;
+    position: absolute;
+}
+
+.shape1{
+    height: 12.5rem;
+    width: 12.5rem;
+    left: 20rem;
+    top: 1.25rem;
+}
+
+.shape2{
+    width: 28rem;
+    height: 28rem;
+    bottom: -10rem;
+    right: -10rem;
+}
+
+.shape3{
+    width: 18rem;
+    height: 15rem;
+    left: -10rem;
+    top: 10.5rem;
+}
+
+/*barra lateral que permite cambiar entre sign in y sign up*/
+.sidebar{
+    background-color: var(--color-background-form);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    user-select: none;/*no podra seleccionar el texto*/
+}
+
+.sidebar::after{
+    content: "";
+    background-color: var(--color-text-primary);
+    height: 50%;
+    width: 0.3rem;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: top 0.5s ease;
+}
+
+.sidebar.active::after{
+    top: 50%;
+}
+
+.sidebar .sign{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease;
+}
+
+.sidebar .sign:hover{
+    opacity: 0.7;
+}
+
+.sidebar span{
+    color: var(--color-text-secondary);
+    font-size: 0.8rem;
+}
+
+.sidebar img{
+    width: 1.5rem;
+}
+
+/*Animacion del forms*/
+@keyframes slideIn{
+    from {
+        opacity: 0; 
+        transform: translateX(-100%);
+    }
+    to{
+        opacity: 1; 
+        transform: translateX(0);
+    }
+}
+/*Animacion de rebote hacia arriba*/
+@keyframes bounce-up {
+    0%{transform: translateY(0);}
+    20%{transform: translateY(-7px);}
+    40%{transform: translateY(2px);}
+    60%{transform: translateY(0);}
+}
+/*Animacion de rebote hacia arriba*/
+@keyframes bounce-down{
+    0%{transform: translateY(0);}
+    20%{transform: translateY(-7px);}
+    40%{transform: translateY(2px);}
+    60%{transform: translateY(0);}
+}
+

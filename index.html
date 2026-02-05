@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es"> <!-- Lenguaje-->
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Para que sea responsivo -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'> <!-- Librería de iconos Boxicons -->
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css"> <!-- Vinculamos archivo CSS -->
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
+<body>
+    <!-- Contenedor principal -->
+    <div class="container" id="container">
+        
+        <!-- Contenedor de los formularios -->
+        <div class="forms-container">
+            <div class="forms" id="forms">
+                
+                <!-- Formulario de Login / Sign In -->
+                <form action="" id="sign-in">
+                    <h2>Login</h2>
+                    <p> Don't have an account yet? <a href="#" id="link-sign-in"> Sign up</a></p>
+                    
+                    <!-- Campo de Email -->
+                    <div class="input-container">
+                        <label for="email">Email Address</label>
+                        <input id="email" type="email" placeholder="you@example.com">
+                    </div>
+                    
+                    <!-- Campo de Password -->
+                    <div class="input-container">
+                        <div class="forget">
+                            <label for="password">Password</label>
+                            <a href="#">Forgot Password?</a> <!-- Enlace para recuperar contraseña -->
+                        </div>
+                        <div class="password-container">
+                            <input id="password" class="pass" type="password" placeholder="Enter 5 or more characters">
+                            <i class='bx bx-show-alt toggle-password'></i> <!-- Icono para mostrar/ocultar contraseña -->
+                        </div>
+                    </div>
+                    
+                    <!-- Checkbox Remember Me -->
+                    <div class="remember-me">
+                        <input type="checkbox" id="checkbox">
+                        <label for="checkbox">Remember me</label>
+                    </div>
+
+                    <!--Contenedor de Cloudflare(PENDIENTE CONFIGURAR EL CLOUDFLARE)-->
+                    <div
+                     class="cf-turnstile"
+                     data-sitekey="0x4AAAAAACXaO7m4i1RZrwxD"
+                     data-theme="light"
+                     data-size="normal"
+                     data-callback="onSuccess"
+                    ></div>
+
+                    <!-- Boton de Login -->
+                    <button type="submit"> LOGIN </button>
+
+                    <!-- Separador con texto(linea) -->
+                    <div class="line-width-text">
+                        <span>or login with</span>
+                    </div>
+                    
+                    <!-- Opciones de login con redes sociales -->
+                    <div class="Other-login"> <!--Contenedor de redes sociales(PENDIENTE AGREGAR LINKS)-->
+                        <a href="#" class="google">
+                            <img src="icons/google.svg" alt="Google"> 
+                            <span>Google</span>
+                        </a>
+                        <a href="#" class="facebook">
+                            <img src="icons/facebook.svg" alt="Facebook">
+                            <span>Facebook</span>
+                        </a>
+                        <a href="#" class="apple">
+                            <img src="icons/apple-173-svgrepo-com.svg" alt="Apple">
+                        </a>
+                    </div>
+                </form>
+
+                <!-- Inicio Formulario de Registro / Sign Up -->
+                <form action="" id="sign-up">
+                    <h2>Register</h2>
+                    <p> Already registered? <a href="#" id="link-sign-up"> Sign in</a></p>
+                    
+                    <!--Contenedor de cloudflare (PENDIENTE)-->
+                    <div
+                     class="cf-turnstile"
+                     data-sitekey="0x4AAAAAACXaO7m4i1RZrwxD"
+                     data-theme="light"
+                     data-size="normal"
+                     data-callback="onSuccess"
+                    ></div>
+
+                    <!-- Campo de formulario para nombre -->
+                    <div class="input-container">
+                        <label for="name">Name</label>
+                        <input id="name" type="text" placeholder="your name">
+                    </div>
+
+                    <!-- campo de apellido -->
+                    <div class="input-container">
+                        <label for="lastname">Lastname</label>
+                        <input id="lastname" type="text" placeholder="your lastname">
+                    </div>
+                    
+                    <!-- Campo de Email -->
+                    <div class="input-container">
+                        <label for="email-register">Email Address</label>
+                        <input id="email-register" type="email" placeholder="you@example.com">
+                    </div>
+
+                    <!-- Campo de fecha de nacimiento -->
+                    <div class="input-container">
+                        <label for="birth-container">Birthday</label>
+
+                        <!--Contenedor para subdivisiones de dia,mes,año-->
+                        <div class="birth-container">
+                            <!--Dia-->
+                            <select name="day" id="day">
+                                <option value="">Day</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                                <option value="8">8</option>
+                                <option value="9">9</option>
+                                <option value="10">10</option>
+                                <option value="11">11</option>
+                                <option value="12">12</option>
+                                <option value="13">13</option>
+                                <option value="14">14</option>
+                                <option value="15">15</option>
+                                <option value="16">16</option>
+                                <option value="17">17</option>
+                                <option value="18">18</option>
+                                <option value="19">19</option>
+                                <option value="20">20</option>
+                                <option value="21">21</option>
+                                <option value="22">22</option>
+                                <option value="23">23</option>
+                                <option value="24">24</option>
+                                <option value="25">25</option>
+                                <option value="26">26</option>
+                                <option value="27">27</option>
+                                <option value="28">28</option>
+                                <option value="29">29</option>
+                                <option value="30">30</option>
+                                <option value="31">31</option>
+                            </select>
+                            
+                            <!--mes-->
+                            <select name="month" id="month">
+                                <option value="">Month</option>
+                                <option value="january">January</option>
+                                <option value="february">February</option>
+                                <option value="march">March</option>
+                                <option value="april">April</option>
+                                <option value="may">May</option>
+                                <option value="june">June</option>
+                                <option value="july">July</option>
+                                <option value="august">August</option>
+                                <option value="september">September</option>
+                                <option value="october">October</option>
+                                <option value="november">November</option>
+                                <option value="december">December</option>
+                            </select>
+                            
+                            <!--año(PENDIENTE AGREGAR MAS AÑOS (1950-ACTUALIDAD)-->
+                            <select name="year" id="year">
+                                <option value="">Year</option>
+                                <option value="1990">1990</option>
+                                <option value="1991">1991</option>
+                                <option value="1992">1992</option>
+                                <option value="1993">1993</option>
+                                <option value="1994">1994</option>
+                                <option value="1995">1995</option>
+                                <option value="1996">1996</option>
+                                <option value="1997">1997</option>
+                                <option value="1998">1998</option>
+                                <option value="1999">1999</option>
+                                <option value="2000">2000</option>
+                                <option value="2001">2001</option>
+                                <option value="2002">2002</option>
+                                <option value="2003">2003</option>
+                                <option value="2004">2004</option>
+                                <option value="2005">2005</option>
+                                <option value="2006">2006</option>
+                                <option value="2007">2007</option>
+                                <option value="2008">2008</option>
+                                <option value="2009">2009</option>
+                                <option value="2010">2010</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- campo de numero telefonico(PENDIENTE CONFIGURAR LADA) -->
+                    <div class="input-container">
+                        <label for="phone">Phone number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="+52 998 123 4567">
+                    </div>
+                    
+                    <!-- Campo de pais(PENDIENTE AGREGAR 20 PAISES MAS DE EJEMPLO) -->
+                    <div class="input-container">
+                        <label for="country">Country</label>
+                        <select id="country" name="country">
+                            <option value="">Select your country</option>
+                            <option value="mexico">Mexico</option>
+                            <option value="canada">Canada</option>
+                            <option value="united-states">United States</option>
+                            <option value="colombia">Colombia</option>
+                            <option value="argentina">Argentina</option>
+                            <option value="japan">Japan</option>
+                            <option value="korea">Korea</option>
+                            <option value="china">China</option>
+                        </select>
+                    </div>
+
+                    <!-- Campo de Password -->
+                    <div class="input-container">
+                        <label for="password-register">Password</label>
+                        <div class="password-container">
+                            <input id="password-register" class="password" type="password" placeholder="Enter 5 or more characters">
+                            <i class='bx bx-show-alt toggle-password'></i> <!-- Icono para mostrar/ocultar contraseña -->
+                        </div>
+                    </div>
+                    
+                    <!-- Boton de Registro -->
+                    <button type="submit" class="btn-register"> REGISTER</button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Banner lateral con imagen y formas decorativas -->
+        <div class="banner">
+            <!-- Formas decorativas de fondo -->
+            <div class="shape shape1"></div>
+            <div class="shape shape2"></div>
+            <div class="shape shape3"></div>
+            
+            <!-- Sección de bienvenida -->
+            <section>
+                <h1> Welcome to <span>fern-commerce</span></h1>
+                <p>Login to access your account</p>
+                <img src="img/logo.png" alt="imagen principal">
+            </section>
+        </div>
+        
+        <!-- Sidebar para cambiar entre Sign In y Sign Up -->
+        <div class="sidebar" id="sidebar">
+            <!-- Boton Sign In -->
+            <div class="sign" id="btn-sign-in">
+                <img src="icons/sign in.svg" alt="">
+                <span>Sign in</span>
+            </div>
+            <!-- Boton Sign Up -->
+            <div class="sign" id="btn-sign-up">
+                <img src="icons/signup.svg" alt="">
+                <span>Sign up</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script> <!-- Vinculamos archivo JavaScript -->
+</body>
+</html>
